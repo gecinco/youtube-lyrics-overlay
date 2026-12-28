@@ -1,5 +1,30 @@
 # YouTube Lyrics Overlay
 
+Follow the current line of a song in a small, always-on-top Windows window while YouTube plays in Chrome. The [Electron app](desktop/) looks up lyrics through [LRCLIB](https://lrclib.net/) and displays them. The [Chrome extension](extension/) supplies the playback position so the highlighted line follows the music.
+
+[Guia em português](#guia-em-português) · [Desktop scripts](desktop/package.json) · [Extension permissions](extension/manifest.json)
+
+## Try it on Windows
+
+Use Windows 10 or 11, Node.js 18+ and Chrome. From the repository root, run the desktop app locally.
+
+~~~sh
+cd desktop
+npm ci
+npm start
+~~~
+
+1. Review the [extension manifest](extension/manifest.json). It includes access to YouTube and the local desktop service on port 19283.
+2. Open chrome://extensions, enable Developer mode, choose **Load unpacked** and select the repository's **extension** folder.
+3. Reload the YouTube tab and play a song with synced lyrics available. The extension badge should show ♪ when syncing.
+4. Seek ahead in the video and check whether the highlighted line catches up. If lyrics appear but stay on the first line, check the extension connection first.
+
+For a portable Windows executable, run `npm run dist` from the desktop folder. The output is **desktop/dist/YouTubeLyricsOverlay.exe**.
+
+---
+
+## Guia em português
+
 Overlay discreto de letras enquanto você ouve YouTube no Chrome.
 
 A janelinha fica sempre por cima das outras apps, destaca a frase atual e mantém ela no centro da tela.
@@ -128,4 +153,3 @@ A aba do YouTube precisa ser a **aba ativa** daquela janela do Chrome (é o tít
 | Letra não scrolla / fica no começo | Atualize a extensão, dê F5 no YouTube e veja se o badge está `♪` |
 | Tempo no rodapé fica em `0:00` | A extensão não está syncando — recarregue ela e a aba |
 | Fechou a janela sem querer | Use o ícone na bandeja → **Show overlay** (fechar só esconde) |
-
